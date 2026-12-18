@@ -1,0 +1,63 @@
+// Data model: docs/requirements.md §2. Text columns hold the small value sets
+// listed there; they are validated in TypeScript, not by database enums.
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Study {
+  id          String       @id @default(uuid()) @db.Uuid
+  accession   String       @unique
+  patientName String       @map("patient_name")
+  patientMrn  String       @map("patient_mrn")
+  patientSex  String       @map("patient_sex")
+  patientDob  DateTime     @map("patient_dob") @db.Date
+  modality    String
+  bodyPart    String       @map("body_part")
+  laterality  String
+  description String
+  studyDate   DateTime     @map("study_date") @db.Timestamptz
+  priority    String
+  images      StudyImage[]
+  report      Report?
+
+  @@map("studies")
+}
+
+model StudyImage {
+  id        String @id @default(uuid()) @db.Uuid
+  studyId   String @map("study_id") @db.Uuid
+  study     Study  @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  url       String
+  label     String
+  width     Int
+  height    Int
+  sortOrder Int    @map("sort_order")
+
+  @@index([studyId])
+  @@map("study_images")
+}
+
+model Report {
+  id        String    @id @default(uuid()) @db.Uuid
+  studyId   String    @unique @map("study_id") @db.Uuid
+  study     Study     @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  status    String    @default("draft")
+  content   Json
+  version   Int       @default(1)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  signedAt  DateTime? @map("signed_at") @db.Timestamptz
+  signedBy  String?   @map("signed_by")
+
+  @@map("reports")
+}

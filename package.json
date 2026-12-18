@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "db:up": "docker compose up -d db",
+    "db:migrate": "pnpm --filter @radpair/api db:migrate",
+    "db:seed": "pnpm --filter @radpair/api db:seed",
     "dev": "pnpm -r --parallel --if-present dev",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "oxlint --deny-warnings",
