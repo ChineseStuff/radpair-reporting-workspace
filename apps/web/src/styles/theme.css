@@ -70,6 +70,14 @@
     "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Applies only while the user last interacted with the keyboard (see lib/input-modality.ts). */
+@custom-variant keyboard (html[data-input="keyboard"] &);
+
+/* Reserves the scrollbar's width so content does not shift when a scrollbar appears. */
+@utility scrollbar-stable {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
