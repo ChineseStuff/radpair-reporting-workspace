@@ -1,8 +1,10 @@
-import { resolve } from "node:path";
 import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyServerOptions } from "fastify";
+import { resolve } from "node:path";
+
 import { registerErrorHandling } from "./lib/errors.ts";
 import { healthRoutes } from "./routes/health.ts";
+import { reportRoutes } from "./routes/reports/index.ts";
 import { studiesRoutes } from "./routes/studies.ts";
 
 type AppConfig = {
@@ -30,5 +32,7 @@ export function buildApp(options: FastifyServerOptions = {}, config: AppConfig =
 
   app.register(healthRoutes);
   app.register(studiesRoutes);
+  app.register(reportRoutes);
+
   return app;
 }

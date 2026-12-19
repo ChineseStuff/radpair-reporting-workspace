@@ -1,6 +1,12 @@
 /** Display name stored as `signedBy` when a report is signed (spec §0). */
 export const SIGNER_NAME = "Dr. Demo Radiologist";
 
+export {
+  exceedsJsonDepth,
+  inspectReportDocument,
+  reportDocumentSchema,
+} from "./report-document.ts";
+
 export type ReportStatus = "unread" | "draft" | "signed";
 export type Priority = "routine" | "urgent" | "stat";
 
