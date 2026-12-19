@@ -3,8 +3,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 
+import { trackInputModality } from "./lib/input-modality.ts";
 import { WorklistPage } from "./pages/WorklistPage.tsx";
 import "./styles/theme.css";
+
+trackInputModality();
 
 const queryClient = new QueryClient();
 
