@@ -2,8 +2,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { buildApp } from "../src/app.ts";
+
 import { seedImages } from "../prisma/seed-images.ts";
+import { buildApp } from "../src/app.ts";
 
 const webDist = mkdtempSync(join(tmpdir(), "radpair-web-"));
 mkdirSync(join(webDist, "assets"));

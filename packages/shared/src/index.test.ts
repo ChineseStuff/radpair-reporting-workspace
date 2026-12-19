@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { SIGNER_NAME } from "./index.ts";
 
 describe("shared package", () => {

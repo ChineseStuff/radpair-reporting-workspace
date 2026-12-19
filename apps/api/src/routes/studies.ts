@@ -1,11 +1,13 @@
-import { z } from "zod";
-import type { Priority, ReportStatus, StudyListItem } from "@radpair/shared";
 import type { FastifyInstance } from "fastify";
+
+import type { Priority, ReportStatus, StudyListItem } from "@radpair/shared";
+
 import type { Study } from "../generated/prisma/client.ts";
+import { STUDY_ERRORS } from "../lib/api-errors.ts";
 import { prisma } from "../lib/db.ts";
 import { AppError } from "../lib/errors.ts";
-
-const studyIdSchema = z.uuid();
+import { toReport } from "../lib/report-response.ts";
+import { requireStudyId } from "../lib/study-id.ts";
 
 function toStudy(study: Study) {
   return {
@@ -40,16 +42,14 @@ export async function studiesRoutes(app: FastifyInstance) {
 
   app.get<{ Params: { id: string } }>("/api/studies/:id", async (request) => {
     const { id } = request.params;
-    if (!studyIdSchema.safeParse(id).success) {
-      throw new AppError(400, "INVALID_ID", "Study id must be a UUID", { id });
-    }
+    requireStudyId(id);
 
     const study = await prisma.study.findUnique({
       where: { id },
       include: { images: { orderBy: { sortOrder: "asc" } }, report: true },
     });
     if (!study) {
-      throw new AppError(404, "NOT_FOUND", "Study not found", { id });
+      throw new AppError(...STUDY_ERRORS.NOT_FOUND, { id });
     }
 
     const { report } = study;
@@ -63,14 +63,7 @@ export async function studiesRoutes(app: FastifyInstance) {
         width,
         height,
       })),
-      report: report && {
-        status: report.status,
-        content: report.content,
-        version: report.version,
-        updatedAt: report.updatedAt.toISOString(),
-        signedAt: report.signedAt?.toISOString() ?? null,
-        signedBy: report.signedBy,
-      },
+      report: report && toReport(report),
     };
   });
 }

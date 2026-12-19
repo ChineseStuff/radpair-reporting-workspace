@@ -1,4 +1,5 @@
 import { SIGNER_NAME } from "@radpair/shared";
+
 import { prisma } from "../src/lib/db.ts";
 import { seedImages } from "./seed-images.ts";
 
@@ -210,6 +211,7 @@ function reportDocument(report: ReportSeed, imageIds: Map<string, string>) {
   const figures = report.keyImages.map(({ file, caption }) => {
     const imageId = imageIds.get(file);
     if (!imageId) throw new Error(`Seed key image ${file} is not an image of this study`);
+
     return { type: "keyImage", attrs: { imageId, caption } };
   });
 
