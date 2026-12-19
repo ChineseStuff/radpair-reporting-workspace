@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
+
 import { seed } from "../prisma/seed.ts";
 import { buildApp } from "../src/app.ts";
 import { prisma } from "../src/lib/db.ts";
@@ -9,6 +10,7 @@ type KeyImageNode = { type: string; attrs?: { imageId: string; caption: string }
 
 function keyImages(content: unknown): KeyImageNode[] {
   const nodes = (content as { content?: KeyImageNode[] } | undefined)?.content ?? [];
+
   return nodes.filter((node) => node.type === "keyImage");
 }
 

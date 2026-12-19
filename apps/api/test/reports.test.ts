@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
+
 import { buildApp } from "../src/app.ts";
 import { prisma } from "../src/lib/db.ts";
 
