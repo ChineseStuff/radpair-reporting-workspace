@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { exceedsJsonDepth, inspectReportDocument, reportDocumentSchema } from "./index.ts";
 
 it("bounds JSON nesting before parsing the document", () => {

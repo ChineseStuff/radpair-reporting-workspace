@@ -1,5 +1,7 @@
-import type { StudyListItem } from "@radpair/shared";
 import { useQuery } from "@tanstack/react-query";
+
+import type { StudyListItem } from "@radpair/shared";
+
 import { apiGet } from "./client.ts";
 
 export function useStudies() {
