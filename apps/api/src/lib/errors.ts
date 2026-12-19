@@ -22,8 +22,15 @@ function errorBody(code: string, message: string, details: Record<string, unknow
   return { error: { code, message, details } };
 }
 
-export function registerErrorHandling(app: FastifyInstance) {
+export function registerErrorHandling(app: FastifyInstance, options: { spaRoot?: string } = {}) {
   app.setNotFoundHandler((request, reply) => {
+    // Client-side routes (e.g. /studies/:id) fall back to the SPA; API and image misses stay JSON.
+    const isPage = !request.url.startsWith("/api/") && !request.url.startsWith("/images/");
+    const isRead = request.method === "GET" || request.method === "HEAD";
+    if (options.spaRoot && isRead && isPage) {
+      return reply.type("text/html").sendFile("index.html", options.spaRoot);
+    }
+
     return reply
       .code(404)
       .send(errorBody("NOT_FOUND", `Route ${request.method} ${request.url} not found`));
