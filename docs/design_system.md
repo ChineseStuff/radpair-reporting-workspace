@@ -29,7 +29,7 @@ Naming: `role` plus an optional state suffix (`-hover`, `-subtle`). Components u
 
 All text/background pairs meet WCAG AA (4.5:1) in both scopes. Status is never shown by colour alone: badges always have a label, and the save indicator has an icon and text.
 
-**Typography:** system UI font stack (no web font download) Probably Lato. Scale: `xs` 12 / `sm` 14 (tables, labels) / `md` 16 (default/base report text) / `lg` 18 / `xl` 20 (page title). Report text uses a comfortable 1.6 line height and a max line length of about 80 characters. Tabular numbers for dates and MRNs.
+**Typography:** Lato served from origin, system UI font stack as fallback. Scale: `xs` 12 / `sm` 14 (tables, labels) / `md` 16 (default/base report text) / `lg` 18 / `xl` 20 (page title). Report text uses a comfortable 1.6 line height and a max line length of about 80 characters. Tabular numbers for dates and MRNs.
 
 **Spacing and shape:** Tailwind's default 4 px scale only (do not change `--spacing`). Radius `sm` (inputs, badges) and `md` (cards, dialogs). One shadow for floating layers (dialog, toast, menus).
 

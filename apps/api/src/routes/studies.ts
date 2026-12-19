@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Priority, ReportStatus, StudyListItem } from "@radpair/shared";
 import type { FastifyInstance } from "fastify";
 import type { Study } from "../generated/prisma/client.ts";
 import { prisma } from "../lib/db.ts";
@@ -19,12 +20,12 @@ function toStudy(study: Study) {
     laterality: study.laterality,
     description: study.description,
     studyDate: study.studyDate.toISOString(),
-    priority: study.priority,
+    priority: study.priority as Priority,
   };
 }
 
 export async function studiesRoutes(app: FastifyInstance) {
-  app.get("/api/studies", async () => {
+  app.get("/api/studies", async (): Promise<StudyListItem[]> => {
     const studies = await prisma.study.findMany({
       orderBy: { studyDate: "desc" },
       include: { report: { select: { status: true, updatedAt: true } } },
@@ -32,7 +33,7 @@ export async function studiesRoutes(app: FastifyInstance) {
 
     return studies.map((study) => ({
       ...toStudy(study),
-      reportStatus: study.report?.status ?? "unread",
+      reportStatus: (study.report?.status ?? "unread") as ReportStatus,
       updatedAt: study.report?.updatedAt.toISOString() ?? null,
     }));
   });

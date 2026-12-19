@@ -47,7 +47,7 @@ Keep this block in sync when scripts change.
 ## Project map
 
 - `apps/api/` - Fastify server: `src/routes/`, `src/lib/` (db, errors, validation), `prisma/` (schema, migrations, seed), `static/images/` (seed images + `CREDITS.md`), `test/`.
-- `apps/web/` - React + Vite SPA: `src/pages/` (Worklist, Study), `src/editor/` (TipTap setup, `keyImage` node), `src/features/` (autosave, laterality panel), `src/ui/` (design-system primitives), `src/api/` (fetch client + query hooks).
+- `apps/web/` - React + Vite SPA: `src/pages/` (Worklist, Study), `src/editor/` (TipTap setup, `keyImage` node), `src/features/` (autosave, laterality panel), `src/ui/` (design-system primitives), `src/api/` (fetch client + query hooks), `src/lib/` (small pure helpers such as date formatting).
 - `packages/shared/` - Zod schemas, shared types, the report document validator and `checkLaterality`. Used by both apps.
 - `docs/` - requirements, plans, and agent guides.
 

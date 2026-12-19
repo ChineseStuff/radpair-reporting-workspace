@@ -12,14 +12,15 @@
     "db:seed": "prisma db seed"
   },
   "dependencies": {
+    "@fastify/static": "11.0.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@radpair/shared": "workspace:*",
     "fastify": "5.12.10",
+    "prisma": "7.10.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "prisma": "7.10.1",
     "typescript": "^7.0.2"
   }
 }

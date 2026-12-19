@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Lato (SIL OFL 1.1, licence in src/assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/Lato-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/Lato-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/Lato-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/Lato-BoldItalic.ttf") format("truetype");
+}
+
+@theme {
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f6;
+  --color-border: #d9dde3;
+
+  --color-text: #1b1f24;
+  --color-text-muted: #525a65;
+
+  --color-primary: #1d5fd1;
+  --color-primary-hover: #174ca6;
+  --color-on-primary: #ffffff;
+
+  --color-viewer-bg: #0d0f12;
+  --color-viewer-surface: #1a1d22;
+  --color-viewer-text: #e6e8eb;
+
+  --color-status-unread: #1d5fd1;
+  --color-status-draft: #8a5300;
+  --color-status-signed: #17693a;
+
+  --color-danger: #b42318;
+  --color-danger-subtle: #fdecea;
+  --color-warning: #8a5300;
+  --color-warning-subtle: #fff4e0;
+  --color-success: #17693a;
+  --color-success-subtle: #e6f4ea;
+  --color-info: #1d5fd1;
+  --color-info-subtle: #e8f0fd;
+
+  --color-priority-stat: #b42318;
+  --color-priority-urgent: #b45309;
+
+  --font-sans:
+    "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
