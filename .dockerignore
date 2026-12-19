@@ -1,0 +1,12 @@
+.git
+.github
+.atl
+docs
+**/node_modules
+**/dist
+**/coverage
+apps/api/src/generated
+.env
+.env.*
+!.env.example
+.DS_Store

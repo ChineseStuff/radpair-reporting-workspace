@@ -1,0 +1,5 @@
+# SITE_ADDRESS is radpair.dovelaworks.com on the VPS (automatic HTTPS).
+# Locally it defaults to plain HTTP on http://localhost.
+{$SITE_ADDRESS:http://localhost} {
+	reverse_proxy app:3000
+}
