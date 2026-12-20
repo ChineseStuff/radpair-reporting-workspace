@@ -40,6 +40,8 @@ Tables: `studies`, `study_images`, `reports` (one per study: `content jsonb`, `v
 
 Addenda for signed reports, report history, restoring unsaved text from `localStorage`, an "open in another tab" notice, a Playwright end-to-end test in CI, and deploys from CI.
 
+With more time, I would also put real care into the look and feel. The interface works and is consistent, but I would like it to feel calm and refined, the kind of tool a radiologist is glad to spend a whole shift in: a more careful visual rhythm, a dark theme selector, quieter surfaces that leave the images in front, and small touches of motion and feedback that make every action feel deliberate.
+
 ## How I worked with agents
 
 - **Spec first.** Before code, I wrote with an agent the [requirements](docs/requirements.md) (acceptance criteria), a [phased plan](docs/development_plan.md) with budgets and a cut list, `AGENTS.md` and per-area guides in `docs/agents/`. Rule zero: the simplest thing that meets the criteria.
