@@ -18,7 +18,7 @@ export function Tooltip({ content, disabled = false, children }: TooltipProps) {
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content
           sideOffset={4}
-          className="z-50 rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text shadow-md"
+          className="z-50 max-w-sm rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text shadow-md"
         >
           {content}
         </TooltipPrimitive.Content>

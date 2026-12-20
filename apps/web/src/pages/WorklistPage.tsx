@@ -1,5 +1,5 @@
 import { Inbox } from "lucide-react";
-import type { KeyboardEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import type { Priority, StudyListItem } from "@radpair/shared";
@@ -20,6 +20,7 @@ import { ErrorState } from "../ui/ErrorState.tsx";
 import { Skeleton } from "../ui/Skeleton.tsx";
 import { StatusBadge } from "../ui/StatusBadge.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/Tabs.tsx";
+import { Tooltip } from "../ui/Tooltip.tsx";
 
 const priorityClass: Record<Priority, string> = {
   routine: "text-text-muted",
@@ -144,7 +145,7 @@ function StudyTable({ studies, filter, onShowAll }: StudyTableProps) {
             <th
               key={label}
               scope="col"
-              className={`sticky top-0 z-10 bg-surface-muted px-3 py-2 font-medium ${className}`}
+              className={`sticky top-0 z-20 bg-surface-muted px-3 py-2 font-medium ${className}`}
             >
               {label}
             </th>
@@ -152,37 +153,67 @@ function StudyTable({ studies, filter, onShowAll }: StudyTableProps) {
         </tr>
       </thead>
       <tbody onKeyDown={moveRowFocus}>
-        {studies.map((study) => (
-          <tr
-            key={study.id}
-            className="relative border-t border-border bg-surface transition-colors duration-150 ease-out hover:bg-surface-muted motion-reduce:transition-none"
-          >
-            <td className={cell}>
-              <Link
-                to={`/studies/${study.id}`}
-                state={{ worklistSearch: filter === "all" ? "" : `?status=${filter}` }}
-                className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-inset"
-              >
-                {study.patientName}
-              </Link>
-              <div className="text-xs text-text-muted tabular-nums">{study.patientMrn}</div>
-            </td>
-            <td className={`${cell} tabular-nums`}>{study.accession}</td>
-            <td className={`${cell} truncate`} title={study.description}>
-              {study.description}
-            </td>
-            <td className={`${cell} text-center`}>{study.modality}</td>
-            <td className={`${cell} tabular-nums`}>{formatDateTime(study.studyDate)}</td>
-            <td className={`${cell} text-center uppercase ${priorityClass[study.priority]}`}>
-              {study.priority}
-            </td>
-            <td className={`${cell} text-center`}>
-              <StatusBadge status={study.reportStatus} />
-            </td>
-          </tr>
-        ))}
+        {studies.map((study) => {
+          const link = {
+            to: `/studies/${study.id}`,
+            state: { worklistSearch: filter === "all" ? "" : `?status=${filter}` },
+          };
+
+          return (
+            <tr
+              key={study.id}
+              className="relative border-t border-border bg-surface transition-colors duration-150 ease-out hover:bg-surface-muted motion-reduce:transition-none"
+            >
+              <td className={cell}>
+                <Link
+                  {...link}
+                  className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-inset"
+                >
+                  {study.patientName}
+                </Link>
+                <div className="text-xs text-text-muted tabular-nums">{study.patientMrn}</div>
+              </td>
+              <td className={`${cell} tabular-nums`}>{study.accession}</td>
+              <td className={cell}>
+                <StudyDescription {...link}>{study.description}</StudyDescription>
+              </td>
+              <td className={`${cell} text-center`}>{study.modality}</td>
+              <td className={`${cell} tabular-nums`}>{formatDateTime(study.studyDate)}</td>
+              <td className={`${cell} text-center uppercase ${priorityClass[study.priority]}`}>
+                {study.priority}
+              </td>
+              <td className={`${cell} text-center`}>
+                <StatusBadge status={study.reportStatus} />
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
+  );
+}
+
+/**
+ * The patient link covers the whole row, so a cell's own `title` never shows. The
+ * description sits above that layer as a second link to the same study (out of the tab
+ * order: the row link is the keyboard target), and shows its full text only when cut off.
+ */
+function StudyDescription({ children, ...link }: { to: string; state: object; children: string }) {
+  const [truncated, setTruncated] = useState(false);
+
+  return (
+    <Tooltip content={children} disabled={!truncated}>
+      <Link
+        {...link}
+        tabIndex={-1}
+        className="relative z-10 block truncate"
+        onPointerEnter={(event) =>
+          setTruncated(event.currentTarget.scrollWidth > event.currentTarget.clientWidth)
+        }
+      >
+        {children}
+      </Link>
+    </Tooltip>
   );
 }
 
