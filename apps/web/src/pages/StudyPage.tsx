@@ -15,6 +15,8 @@ import type { Autosave, AutosaveState, ServerReport } from "../features/autosave
 import { ConflictDialog } from "../features/autosave/ConflictDialog.tsx";
 import { SaveIndicator } from "../features/autosave/SaveIndicator.tsx";
 import { useAutosave } from "../features/autosave/useAutosave.ts";
+import { LateralityPanel } from "../features/laterality/LateralityPanel.tsx";
+import { useLateralityIssues } from "../features/laterality/useLateralityIssues.ts";
 import { SignReport } from "../features/signing/SignReport.tsx";
 import { formatDateTime } from "../lib/format.ts";
 import { Button } from "../ui/Button.tsx";
@@ -157,6 +159,7 @@ function StudyWorkspace({ study, search }: { study: StudyDetail; search: string 
     editor,
     selector: ({ editor }) => editor?.isEditable ?? false,
   });
+  const lateralityIssues = useLateralityIssues(editor, study);
 
   // A new conflict opens the dialog; "Decide later" closes it, the indicator reopens it.
   useEffect(() => {
@@ -215,6 +218,7 @@ function StudyWorkspace({ study, search }: { study: StudyDetail; search: string 
                   studyId={study.id}
                   editor={editor}
                   autosave={autosave}
+                  laterality={study}
                   onSigned={loadServerReport}
                   onCaptionRequired={focusCaption}
                 />
@@ -245,6 +249,9 @@ function StudyWorkspace({ study, search }: { study: StudyDetail; search: string 
                 </details>
               )}
             </ReportEditor>
+            {editor && editable && (
+              <LateralityPanel editor={editor} study={study} issues={lateralityIssues} />
+            )}
           </TabsContent>
         </Tabs>
       </main>
@@ -274,7 +281,7 @@ function StudyWorkspace({ study, search }: { study: StudyDetail; search: string 
 }
 
 const panelClass =
-  "flex min-h-0 min-w-0 flex-1 flex-col data-[state=inactive]:hidden lg:data-[state=inactive]:flex";
+  "flex min-h-0 min-w-0 flex-1 flex-col gap-3 data-[state=inactive]:hidden lg:data-[state=inactive]:flex";
 
 export function StudyPage() {
   const { id = "" } = useParams();

@@ -3,7 +3,12 @@ import { PenLine } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { inspectReportDocument, reportDocumentSchema, SIGNER_NAME } from "@radpair/shared";
+import {
+  inspectReportDocument,
+  reportDocumentSchema,
+  SIGNER_NAME,
+  type LateralityIssue,
+} from "@radpair/shared";
 
 import { signReport } from "../../api/reports.ts";
 import { Button } from "../../ui/Button.tsx";
@@ -16,12 +21,16 @@ import {
 } from "../../ui/Dialog.tsx";
 import { Tooltip } from "../../ui/Tooltip.tsx";
 import type { Autosave, ServerReport } from "../autosave/autosave.ts";
+import { LateralityWarnings } from "../laterality/LateralityPanel.tsx";
+import { currentLateralityIssues } from "../laterality/useLateralityIssues.ts";
 import { signFailureAction } from "./sign-failure.ts";
 
 type Props = {
   studyId: string;
   editor: Editor;
   autosave: Autosave;
+  /** The study's side and body part, for the laterality warnings in the confirmation. */
+  laterality: { laterality: string; bodyPart: string };
   onSigned: (report: ServerReport) => void;
   onCaptionRequired: (imageId: string) => void;
 };
@@ -29,7 +38,14 @@ type Props = {
 const EMPTY_MESSAGE = "Write the report before signing.";
 
 /** Spec §7: save pending changes, confirm, then sign; a signed report is final. */
-export function SignReport({ studyId, editor, autosave, onSigned, onCaptionRequired }: Props) {
+export function SignReport({
+  studyId,
+  editor,
+  autosave,
+  laterality,
+  onSigned,
+  onCaptionRequired,
+}: Props) {
   // The same shared rule the server applies before signing.
   const hasText = useEditorState({
     editor,
@@ -43,6 +59,7 @@ export function SignReport({ studyId, editor, autosave, onSigned, onCaptionRequi
   const [preparing, setPreparing] = useState(false);
   const [signing, setSigning] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [warnings, setWarnings] = useState<LateralityIssue[]>([]);
 
   async function start() {
     if (!hasText) {
@@ -59,6 +76,8 @@ export function SignReport({ studyId, editor, autosave, onSigned, onCaptionRequi
       return;
     }
     setError(null);
+    // Checked now, not taken from the delayed panel, so the dialog matches what is signed.
+    setWarnings(currentLateralityIssues(editor, laterality));
     setOpen(true);
   }
 
@@ -101,6 +120,7 @@ export function SignReport({ studyId, editor, autosave, onSigned, onCaptionRequi
           <DialogDescription>
             Sign as {SIGNER_NAME}? A signed report can't be changed.
           </DialogDescription>
+          <LateralityWarnings issues={warnings} />
           {error && (
             <p role="alert" className="text-sm text-danger">
               {error}
