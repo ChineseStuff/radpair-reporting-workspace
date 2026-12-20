@@ -29,7 +29,10 @@ async function requireStudy(id: string) {
   if (!study) throw new AppError(...STUDY_ERRORS.NOT_FOUND, { id });
 }
 
-export async function reportRoutes(app: FastifyInstance) {
+export async function reportRoutes(
+  app: FastifyInstance,
+  { allowFaultInjection }: { allowFaultInjection: boolean },
+) {
   app.setErrorHandler((error, _request, _reply) => {
     const code = error instanceof Error && "code" in error ? error.code : undefined;
     if (code === "FST_ERR_CTP_BODY_TOO_LARGE") {
@@ -46,6 +49,10 @@ export async function reportRoutes(app: FastifyInstance) {
   };
 
   app.put<{ Params: { id: string } }>("/api/studies/:id/report", options, async (request) => {
+    // Demo switch: fail this save before any write, so reviewers can see a failed save.
+    if (allowFaultInjection && request.headers["x-fault-injection"] === "fail-save") {
+      throw new AppError(...REPORT_ERRORS.SIMULATED_FAILURE);
+    }
     const { id: studyId } = request.params;
     requireStudyId(studyId);
     const { content, baseVersion } = parseSaveBody(request.body);

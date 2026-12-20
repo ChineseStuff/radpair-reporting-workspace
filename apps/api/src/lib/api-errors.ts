@@ -11,6 +11,8 @@ export const STUDY_ERRORS = {
 } as const;
 
 export const REPORT_ERRORS = {
+  // Uses the existing 500 shape so the client treats it exactly like a real server error.
+  SIMULATED_FAILURE: [500, "INTERNAL_ERROR", "Simulated server error"],
   UNSUPPORTED_MEDIA_TYPE: [415, "UNSUPPORTED_MEDIA_TYPE", "Content-Type must be application/json"],
   TOO_DEEPLY_NESTED: [400, "TOO_DEEPLY_NESTED", "JSON nesting exceeds 20 levels"],
   INVALID_DOCUMENT: invalidDocument,
