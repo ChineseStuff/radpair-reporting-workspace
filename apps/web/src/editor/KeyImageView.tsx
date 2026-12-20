@@ -1,5 +1,5 @@
 import { NodeSelection, Selection } from "@tiptap/pm/state";
-import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
+import { NodeViewWrapper, useEditorState, type NodeViewProps } from "@tiptap/react";
 import { ArrowDown, ArrowUp, GripVertical, Trash2 } from "lucide-react";
 import { useId } from "react";
 
@@ -27,7 +27,8 @@ export function KeyImageView({
   const counter = useId();
   const label = image?.label ?? "Image unavailable";
   const pos = getPos();
-  const editable = editor.isEditable && pos !== undefined;
+  const isEditable = useEditorState({ editor, selector: ({ editor }) => editor.isEditable });
+  const editable = isEditable && pos !== undefined;
 
   function move(direction: -1 | 1) {
     const from = getPos();

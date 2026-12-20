@@ -10,11 +10,12 @@ import {
   Underline,
   Undo2,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 
 import { reportDocumentSchema } from "@radpair/shared";
 
 import type { StudyDetail } from "../api/studies.ts";
+import { formatDateTime } from "../lib/format.ts";
 import { Button } from "../ui/Button.tsx";
 import { reportExtensions, reportTemplate } from "./report-editor.ts";
 
@@ -114,8 +115,9 @@ export function useStudyReport(study: StudyDetail) {
   const saved = study.report ? reportDocumentSchema.safeParse(study.report.content) : null;
   const signed = study.report?.status === "signed";
   const invalid = saved?.success === false;
+  const extensions = useMemo(() => reportExtensions(study.images), [study.images]);
   const editor = useEditor({
-    extensions: reportExtensions(study.images),
+    extensions,
     content: saved?.success ? saved.data : reportTemplate,
     editable: !signed && !invalid,
     editorProps: {
@@ -147,11 +149,11 @@ export function ReportEditor({ study, editor, signed, invalid, children }: Repor
       {children}
       {signed ? (
         <p className="rounded-sm bg-success-subtle p-2 text-sm text-success">
-          Signed by {study.report?.signedBy ?? "the radiologist"}. This report is read-only.
+          Signed by {study.report?.signedBy ?? "the radiologist"}
+          {study.report?.signedAt && ` on ${formatDateTime(study.report.signedAt)}`}. This report is
+          final and read-only.
         </p>
-      ) : (
-        !invalid && <p className="text-sm text-text-muted">Changes are not saved yet.</p>
-      )}
+      ) : null}
       {invalid ? (
         <p role="alert" className="text-sm text-danger">
           This report could not be loaded.
