@@ -68,7 +68,8 @@ export function inspectReportDocument(doc: z.infer<typeof reportDocumentSchema>)
         for (const child of node.content ?? []) {
           if (child.type !== "text") continue;
           textLength += child.text.length;
-          hasText ||= child.text.trim().length > 0;
+          // Headings are the template's section titles; only written content makes a report signable.
+          if (node.type === "paragraph") hasText ||= child.text.trim().length > 0;
         }
       } else {
         node.content.forEach((item, i) =>
