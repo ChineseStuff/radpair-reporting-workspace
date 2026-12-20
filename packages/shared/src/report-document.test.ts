@@ -38,6 +38,25 @@ it("recognizes nested formatted text without treating captions as report text", 
   ).toBe(false);
 });
 
+it("treats a report with only section headings as empty", () => {
+  const heading = (text: string) => ({
+    type: "heading",
+    attrs: { level: 2 },
+    content: [{ type: "text", text }],
+  });
+  const template = { type: "doc", content: [heading("Findings"), { type: "paragraph" }] };
+  const written = {
+    type: "doc",
+    content: [
+      heading("Findings"),
+      { type: "paragraph", content: [{ type: "text", text: "Normal" }] },
+    ],
+  };
+
+  expect(inspectReportDocument(reportDocumentSchema.parse(template)).hasText).toBe(false);
+  expect(inspectReportDocument(reportDocumentSchema.parse(written)).hasText).toBe(true);
+});
+
 it.each([
   { type: "heading", attrs: { level: 1 } },
   { type: "unknown" },

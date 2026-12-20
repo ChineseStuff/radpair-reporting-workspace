@@ -10,6 +10,8 @@ import { studiesRoutes } from "./routes/studies.ts";
 type AppConfig = {
   /** Directory of the built SPA. When set, it is served with an index.html fallback. */
   webDist?: string;
+  /** Honour the `x-fault-injection: fail-save` header. */
+  allowFaultInjection?: boolean;
 };
 
 /** Builds the Fastify app; used by server.ts and by the API tests. */
@@ -32,7 +34,7 @@ export function buildApp(options: FastifyServerOptions = {}, config: AppConfig =
 
   app.register(healthRoutes);
   app.register(studiesRoutes);
-  app.register(reportRoutes);
+  app.register(reportRoutes, { allowFaultInjection: config.allowFaultInjection ?? false });
 
   return app;
 }

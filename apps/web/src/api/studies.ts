@@ -29,6 +29,8 @@ export function useStudy(id: string) {
     queryKey: ["studies", id],
     queryFn: () => apiGet<StudyDetail>(`/api/studies/${encodeURIComponent(id)}`),
     retry: 1,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
   });
 }
 
