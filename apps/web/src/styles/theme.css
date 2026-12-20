@@ -78,6 +78,51 @@
   scrollbar-gutter: stable;
 }
 
+[data-theme="dark"] {
+  --color-bg: var(--color-viewer-bg);
+  --color-surface: var(--color-viewer-surface);
+  --color-surface-muted: #2a3038;
+  --color-border: #515a65;
+  --color-text: var(--color-viewer-text);
+  --color-text-muted: #b4bec9;
+}
+
+.report-content {
+  max-inline-size: 80ch;
+  min-block-size: calc(var(--spacing) * 56);
+  padding: calc(var(--spacing) * 3);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.report-content h2,
+.report-content h3 {
+  margin-block-start: calc(var(--spacing) * 2);
+  font-weight: 700;
+}
+
+.report-content h2 {
+  font-size: var(--text-lg);
+}
+.report-content h3 {
+  font-size: var(--text-base);
+}
+.report-content ul {
+  list-style: disc;
+}
+.report-content ol {
+  list-style: decimal;
+}
+.report-content :is(ol, ul) {
+  padding-inline-start: calc(var(--spacing) * 6);
+}
+.report-content figure {
+  margin-block: calc(var(--spacing) * 3);
+}
+.report-content figure img {
+  max-block-size: calc(var(--spacing) * 56);
+}
+
 body {
   margin: 0;
   background: var(--color-bg);

@@ -160,6 +160,7 @@ function StudyTable({ studies, filter, onShowAll }: StudyTableProps) {
             <td className={cell}>
               <Link
                 to={`/studies/${study.id}`}
+                state={{ worklistSearch: filter === "all" ? "" : `?status=${filter}` }}
                 className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-inset"
               >
                 {study.patientName}

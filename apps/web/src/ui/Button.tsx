@@ -9,7 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-on-primary hover:bg-primary-hover",
+        // Transparent border so a primary button is exactly as tall as a bordered secondary one.
+        primary: "border border-transparent bg-primary text-on-primary hover:bg-primary-hover",
         secondary: "border border-border bg-surface text-text hover:bg-surface-muted",
         ghost: "text-text hover:bg-surface-muted",
         danger: "bg-danger text-on-primary hover:bg-danger/90",

@@ -9,15 +9,23 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "1.3.6",
     "@radix-ui/react-tabs": "1.2.6",
+    "@radix-ui/react-tooltip": "1.5.1",
     "@radpair/shared": "workspace:*",
     "@tanstack/react-query": "5.108.7",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-list": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.94.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.5",
+    "sonner": "2.0.8",
     "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
